@@ -1,0 +1,35 @@
+# Sega Triforce en el mueble de Crazy Taxi
+
+Índice del trabajo para usar una **Sega Triforce Type 1** (NetDIMM, carga por red desde una Raspberry Pi con WiPi)
+en un mueble de Crazy Taxi con volante, pedales, palanca de cambios y monitor de 31 kHz.
+
+| Repositorio | Qué es | Estado en la placa |
+|---|---|---|
+| [mame2003-triforce](https://github.com/0skarzer0/mame2003-triforce) | MAME 0.78 con juegos de coches y frontend propio | Llega al menú; mandos JVS pendientes |
+| [fzerogx-triforce](https://github.com/0skarzer0/fzerogx-triforce) | F-Zero GX de GameCube convertido a Triforce | Pendiente (claves y 480p listos) |
+| [mkgp-triforce](https://github.com/0skarzer0/mkgp-triforce) | Mario Kart Arcade GP en un mueble que no es de Namco | Carga; error E20 del volante |
+
+Relacionados: [dc2naomi](https://github.com/0skarzer0/dc2naomi) (lo mismo para NAOMI),
+[wipi-extras](https://github.com/0skarzer0/wipi-extras), [crazytaxi_cabinet_info](https://github.com/0skarzer0/crazytaxi_cabinet_info).
+
+## Montaje
+- **Placa base, DIP switches**: 1-5 OFF, **6 ON**. El 6 es la frecuencia (ON = 31 kHz, OFF = 15 kHz); el 4,
+  la orientación; el 5, el sincronismo (compuesto o H/V); 1-3 sin uso. Todo lo que se cargue debe salir a 480p.
+- **NetDIMM**: 10.0.0.3 en la red de la Pi. La DIMM se declara en la WiPi como tipo "Sega Triforce" y con juego por
+  defecto "none" mientras se hacen pruebas (si no, la WiPi la recarga en cada arranque).
+- **Imágenes**: Type 1 (apploader y `boot.id` de Type 1) y en `.bin.gz`.
+
+## Cosas comunes a los tres
+- **Cifrado de comandos del lector**: la media board espera los comandos DI cifrados. Las claves válidas son las que
+  deja SegaBoot en 0x80000000/4/8 al arrancar el juego; las de la cabecera de la imagen solo valen en Dolphin.
+- **Entrada en modo real**: la placa salta al programa con la traducción de direcciones apagada.
+- **JVS por SI**: paquete 0x70 de 128 bytes en el canal 0, con suma de control en el último byte.
+- **Reinicio**: los juegos de Sega atienden la petición de reinicio de la NetDIMM; los nuestros todavía no, así que
+  hay que apagar y encender tras cada envío.
+
+## Fuentes
+- [Dolphin: Rise of the Triforce](https://dolphin-emu.org/blog/2026/02/16/rise-of-the-triforce/) y su código
+  (AMMediaboard, SI_DeviceAMBaseboard).
+- [cdmn1/triforce-ikrg](https://github.com/cdmn1/triforce-ikrg), [OpenGP](https://github.com/OpenGP-dev/OpenGP).
+- DIP switches: manual de Sega de Virtua Striker 2002 y
+  [arcade-projects](https://www.arcade-projects.com/threads/filterboard-dip-settings-for-video-modes-chihiro-triforce-naomi-1-2.2803/).
