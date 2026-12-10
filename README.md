@@ -5,7 +5,7 @@ en un mueble de Crazy Taxi con volante, pedales, palanca de cambios y monitor de
 
 | Repositorio | Qué es | Estado en la placa |
 |---|---|---|
-| [mame2003-triforce](https://github.com/0skarzer0/mame2003-triforce) | MAME 0.78 con juegos de coches y frontend propio | Llega al menú; mandos JVS pendientes |
+| [mame2003-triforce](https://github.com/0skarzer0/mame2003-triforce) | MAME 0.78 con juegos de coches y frontend propio | Menú y mandos JVS funcionando; juegos por probar |
 | [fzerogx-triforce](https://github.com/0skarzer0/fzerogx-triforce) | F-Zero GX de GameCube convertido a Triforce | Pendiente (claves y 480p listos) |
 | [mkgp-triforce](https://github.com/0skarzer0/mkgp-triforce) | Mario Kart Arcade GP en un mueble que no es de Namco | Carga; error E20 del volante |
 
@@ -23,7 +23,7 @@ Relacionados: [dc2naomi](https://github.com/0skarzer0/dc2naomi) (lo mismo para N
 - **Cifrado de comandos del lector**: la media board espera los comandos DI cifrados. Las claves válidas son las que
   deja SegaBoot en 0x80000000/4/8 al arrancar el juego; las de la cabecera de la imagen solo valen en Dolphin.
 - **Entrada en modo real**: la placa salta al programa con la traducción de direcciones apagada.
-- **JVS por SI**: paquete 0x70 de 128 bytes en el canal 0, con suma de control en el último byte.
+- **JVS por SI**: paquete 0x70 de 128 bytes en el canal 0, con suma de control en el último byte; la respuesta tarda varios ms (no bloquear).
 - **Reinicio**: los juegos de Sega atienden la petición de reinicio de la NetDIMM; los nuestros todavía no, así que
   hay que apagar y encender tras cada envío.
 
