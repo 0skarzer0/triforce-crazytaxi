@@ -24,8 +24,9 @@ Relacionados: [dc2naomi](https://github.com/0skarzer0/dc2naomi) (lo mismo para N
   deja SegaBoot en 0x80000000/4/8 al arrancar el juego; las de la cabecera de la imagen solo valen en Dolphin.
 - **Entrada en modo real**: la placa salta al programa con la traducción de direcciones apagada.
 - **JVS por SI**: paquete 0x70 de 128 bytes en el canal 0, con suma de control en el último byte; la respuesta tarda varios ms (no bloquear).
-- **Reinicio**: los juegos de Sega atienden la petición de reinicio de la NetDIMM; los nuestros todavía no, así que
-  hay que apagar y encender tras cada envío.
+- **Reinicio al recibir otro juego**: la NetDIMM pasa las órdenes de la Pi por un buzón en la DIMM (tamaño − 7 MB),
+  que el programa consulta con el comando DI 0xAB y una lectura de 32 bytes. Al ver la petición de "modo host",
+  contesta y se reinicia. Funciona en el MAME (detalles en [mame2003-triforce](https://github.com/0skarzer0/mame2003-triforce)).
 
 ## Fuentes
 - [Dolphin: Rise of the Triforce](https://dolphin-emu.org/blog/2026/02/16/rise-of-the-triforce/) y su código
