@@ -8,6 +8,7 @@ en un mueble de Crazy Taxi con volante, pedales, palanca de cambios y monitor de
 | [mame2003-triforce](https://github.com/0skarzer0/mame2003-triforce) | MAME 0.78 con juegos de coches y frontend propio | Menú y mandos JVS funcionando; juegos por probar |
 | [fzerogx-triforce](https://github.com/0skarzer0/fzerogx-triforce) | F-Zero GX de GameCube convertido a Triforce | Pendiente (claves y 480p listos) |
 | [mkgp-triforce](https://github.com/0skarzer0/mkgp-triforce) | Mario Kart Arcade GP en un mueble que no es de Namco | Carga; error E20 del volante |
+| [wipi-extras/osm-triforce](https://github.com/0skarzer0/wipi-extras/tree/main/osm-triforce) | El menú en pantalla de WiPi (con fotos) para la Triforce: elegir juego desde el mueble | Funciona en Dolphin; sin probar en la placa |
 
 Relacionados: [dc2naomi](https://github.com/0skarzer0/dc2naomi) (lo mismo para NAOMI),
 [wipi-extras](https://github.com/0skarzer0/wipi-extras), [crazytaxi_cabinet_info](https://github.com/0skarzer0/crazytaxi_cabinet_info).
