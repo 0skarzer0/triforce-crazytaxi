@@ -8,7 +8,7 @@ en un mueble de Crazy Taxi con volante, pedales, palanca de cambios y monitor de
 | [mame2003-triforce](https://github.com/0skarzer0/mame2003-triforce) | MAME 0.78 con juegos de coches y frontend propio | Funciona en la placa: menú, juegos y reinicio al enviar otro juego; mandos nuevos y scanlines en prueba |
 | [fzerogx-triforce](https://github.com/0skarzer0/fzerogx-triforce) | F-Zero GX de GameCube convertido a Triforce | Pendiente (claves y 480p listos) |
 | [mkgp-triforce](https://github.com/0skarzer0/mkgp-triforce) | Mario Kart Arcade GP en un mueble que no es de Namco: parche (sin E20, IP fija, free play, START/palanca, luz de START) y receta | Funciona en la placa (2026-12-20) |
-| [wipi-extras/osm-triforce](https://github.com/0skarzer0/wipi-extras/tree/main/osm-triforce) | El menú en pantalla de WiPi (con fotos) para la Triforce: elegir juego desde el mueble | Funciona en la placa (elegir, arrancar, cambiar desde la web, barra de carga); falta probar apagar y encender |
+| [wipi-extras/osm-triforce](https://github.com/0skarzer0/wipi-extras/tree/main/osm-triforce) | El menú en pantalla de WiPi (con fotos) para la Triforce: elegir juego desde el mueble | Funciona en la placa: elegir, arrancar, cambiar desde la web, barra de carga y volver al encender (2026-12-21) |
 
 Relacionados: [dc2naomi](https://github.com/0skarzer0/dc2naomi) (lo mismo para NAOMI),
 [wipi-extras](https://github.com/0skarzer0/wipi-extras), [crazytaxi_cabinet_info](https://github.com/0skarzer0/crazytaxi_cabinet_info).
