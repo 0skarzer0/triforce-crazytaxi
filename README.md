@@ -8,6 +8,7 @@ en un mueble de Crazy Taxi con volante, pedales, palanca de cambios y monitor de
 | [mame2003-triforce](https://github.com/0skarzer0/mame2003-triforce) | MAME 0.78 con juegos de coches y frontend propio | Funciona en la placa: menú, juegos y reinicio al enviar otro juego; mandos nuevos y scanlines en prueba |
 | [fzerogx-triforce](https://github.com/0skarzer0/fzerogx-triforce) | F-Zero GX de GameCube convertido a Triforce | Pendiente (claves y 480p listos) |
 | [mkgp-triforce](https://github.com/0skarzer0/mkgp-triforce) | Mario Kart Arcade GP en un mueble que no es de Namco: parche (sin E20, IP fija, free play, START/palanca, luz de START) y receta | Funciona en la placa (2026-12-20) |
+| [fzeroax-triforce](https://github.com/0skarzer0/fzeroax-triforce) | F-Zero AX (imagen original de Triforce): parche (sin "Motor Initializing", calibración, mandos del mueble, free play, ajustes de fábrica), código C y receta | Funciona en la placa (2026-12-21) |
 | [wipi-extras/osm-triforce](https://github.com/0skarzer0/wipi-extras/tree/main/osm-triforce) | El menú en pantalla de WiPi (con fotos) para la Triforce: elegir juego desde el mueble | Funciona en la placa: elegir, arrancar, cambiar desde la web, barra de carga; volver al encender, rehecho y pendiente de probar |
 
 Relacionados: [dc2naomi](https://github.com/0skarzer0/dc2naomi) (lo mismo para NAOMI),
@@ -20,7 +21,7 @@ Relacionados: [dc2naomi](https://github.com/0skarzer0/dc2naomi) (lo mismo para N
   defecto "none" mientras se hacen pruebas (si no, la WiPi la recarga en cada arranque).
 - **Imágenes**: Type 1 (apploader y `boot.id` de Type 1) y en `.bin.gz`.
 
-## Cosas comunes a los tres
+## Cosas comunes
 - **Cifrado de comandos del lector**: la media board espera los comandos DI cifrados. Las claves válidas son las que
   deja SegaBoot en 0x80000000/4/8 al arrancar el juego; las de la cabecera de la imagen solo valen en Dolphin.
 - **Entrada en modo real**: la placa salta al programa con la traducción de direcciones apagada.
