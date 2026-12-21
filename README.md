@@ -11,6 +11,7 @@ en un mueble de Crazy Taxi con volante, pedales, palanca de cambios y monitor de
 | [fzeroax-triforce](https://github.com/0skarzer0/fzeroax-triforce) | F-Zero AX y F-Zero AX Monster Ride (imágenes originales de Triforce): parche (sin "Motor Initializing", calibración, mandos del mueble, free play, ajustes de fábrica; en Monster Ride, además, sin la búsqueda del asiento Cycraft ni su cambio de IP), código C y receta | F-Zero AX: funciona en la placa (2026-12-21). Monster Ride: llega al título en Dolphin, sin probar en placa |
 | [mkdd-triforce](https://github.com/0skarzer0/mkdd-triforce) | Mario Kart: Double Dash!! (PAL) de GameCube convertido a Triforce, con tarjeta de memoria emulada (la partida se guarda en la DIMM) | Funciona en Dolphin (menús, carrera, guardado); pendiente de probar en placa |
 | [waverace-triforce](https://github.com/0skarzer0/waverace-triforce) | Wave Race: Blue Storm (PAL) de GameCube convertido a Triforce, con tarjeta de memoria emulada (partida con todo desbloqueado); sin música (streaming del lector) | Funciona en Dolphin (tarjeta, menús, carrera, velocidad correcta); pendiente de probar en placa |
+| [burnout2-triforce](https://github.com/0skarzer0/burnout2-triforce) | Burnout 2: Point of Impact (PAL) de GameCube convertido a Triforce, con tarjeta de memoria emulada (partida con todo desbloqueado); música recortada para que quepa | Funciona en Dolphin (partida, menús, carrera, guardado, velocidad correcta); pendiente de probar en placa |
 | [wipi-extras/osm-triforce](https://github.com/0skarzer0/wipi-extras/tree/main/osm-triforce) | El menú en pantalla de WiPi (con fotos) para la Triforce: elegir juego desde el mueble | Funciona en la placa: elegir, arrancar, cambiar desde la web, barra de carga; al encender, la Pi manda el menú si sale el error 31 (pendiente de probar) |
 
 Relacionados: [dc2naomi](https://github.com/0skarzer0/dc2naomi) (lo mismo para NAOMI),
@@ -36,7 +37,8 @@ Relacionados: [dc2naomi](https://github.com/0skarzer0/dc2naomi) (lo mismo para N
   que el programa consulta con el comando DI 0xAB y una lectura de 32 bytes. Al ver la petición de "modo host",
   contesta y se reinicia. Funciona en el MAME (detalles en [mame2003-triforce](https://github.com/0skarzer0/mame2003-triforce)).
 - **Juegos de GameCube** ([mkdd-triforce](https://github.com/0skarzer0/mkdd-triforce),
-  [waverace-triforce](https://github.com/0skarzer0/waverace-triforce)): imagen compacta de menos de 496 MB (alias en el
+  [waverace-triforce](https://github.com/0skarzer0/waverace-triforce),
+  [burnout2-triforce](https://github.com/0skarzer0/burnout2-triforce)): imagen compacta de menos de 496 MB (alias en el
   FST), comandos del lector cifrados en los sitios donde la biblioteca DVD los lanza, ID del disco repuesto en
   0x80000000, vídeo a 480p por el camino NTSC progresivo del juego y un módulo C en el antiguo inicio de la arena.
   - **Tarjeta de memoria emulada**: se sustituyen solo las primitivas de hardware de la biblioteca CARD; la tarjeta
@@ -45,6 +47,10 @@ Relacionados: [dc2naomi](https://github.com/0skarzer0/dc2naomi) (lo mismo para N
     [gc-saves.com](https://gc-saves.com/) (de la misma región que el juego) y entran con `mkcard.py`.
   - **Sin música por streaming** (DTK): la media board no la tiene. Los ficheros de streaming, alineados a 32 KB
     (`--align` del constructor de imágenes de fzerogx-triforce) para que el SDK no se queje.
+  - **El juego puede mirar el tipo de mando** con `SIProbe` (Mario Kart DD, Burnout 2): el puerto 1 de la Triforce
+    es la placa JVS y hay que hacer que conteste "mando de GameCube" o el juego no lo atiende.
+  - **El apploader no carga secciones por encima de 0x80700000**: si la arena empieza más arriba (Burnout 2), el
+    módulo viaja más abajo y se copia a su sitio al arrancar.
   - **Pruebas en Dolphin**: borrar `Triforce/tridimm_<ID>.bin` de la carpeta de usuario para empezar con la tarjeta
     de la imagen; usar un Dolphin con su propia carpeta (`-u`) y cerrar solo ese proceso; un modo de prueba que pulse
     START pausa la carrera.
