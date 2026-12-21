@@ -9,7 +9,7 @@ en un mueble de Crazy Taxi con volante, pedales, palanca de cambios y monitor de
 | [fzerogx-triforce](https://github.com/0skarzer0/fzerogx-triforce) | F-Zero GX de GameCube convertido a Triforce | Pendiente (claves y 480p listos) |
 | [mkgp-triforce](https://github.com/0skarzer0/mkgp-triforce) | Mario Kart Arcade GP en un mueble que no es de Namco: parche (sin E20, IP fija, free play, START/palanca, luz de START) y receta | Funciona en la placa (2026-12-20) |
 | [fzeroax-triforce](https://github.com/0skarzer0/fzeroax-triforce) | F-Zero AX (imagen original de Triforce): parche (sin "Motor Initializing", calibración, mandos del mueble, free play, ajustes de fábrica), código C y receta | Funciona en la placa (2026-12-21) |
-| [wipi-extras/osm-triforce](https://github.com/0skarzer0/wipi-extras/tree/main/osm-triforce) | El menú en pantalla de WiPi (con fotos) para la Triforce: elegir juego desde el mueble | Funciona en la placa: elegir, arrancar, cambiar desde la web, barra de carga; volver al encender, rehecho y pendiente de probar |
+| [wipi-extras/osm-triforce](https://github.com/0skarzer0/wipi-extras/tree/main/osm-triforce) | El menú en pantalla de WiPi (con fotos) para la Triforce: elegir juego desde el mueble | Funciona en la placa: elegir, arrancar, cambiar desde la web, barra de carga; al encender, la Pi manda el menú si sale el error 31 (pendiente de probar) |
 
 Relacionados: [dc2naomi](https://github.com/0skarzer0/dc2naomi) (lo mismo para NAOMI),
 [wipi-extras](https://github.com/0skarzer0/wipi-extras), [crazytaxi_cabinet_info](https://github.com/0skarzer0/crazytaxi_cabinet_info).
