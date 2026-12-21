@@ -35,6 +35,19 @@ Relacionados: [dc2naomi](https://github.com/0skarzer0/dc2naomi) (lo mismo para N
 - **Reinicio al recibir otro juego**: la NetDIMM pasa las órdenes de la Pi por un buzón en la DIMM (tamaño − 7 MB),
   que el programa consulta con el comando DI 0xAB y una lectura de 32 bytes. Al ver la petición de "modo host",
   contesta y se reinicia. Funciona en el MAME (detalles en [mame2003-triforce](https://github.com/0skarzer0/mame2003-triforce)).
+- **Juegos de GameCube** ([mkdd-triforce](https://github.com/0skarzer0/mkdd-triforce),
+  [waverace-triforce](https://github.com/0skarzer0/waverace-triforce)): imagen compacta de menos de 496 MB (alias en el
+  FST), comandos del lector cifrados en los sitios donde la biblioteca DVD los lanza, ID del disco repuesto en
+  0x80000000, vídeo a 480p por el camino NTSC progresivo del juego y un módulo C en el antiguo inicio de la arena.
+  - **Tarjeta de memoria emulada**: se sustituyen solo las primitivas de hardware de la biblioteca CARD; la tarjeta
+    vive en RAM, se copia a la DIMM (0x1F400000) y `tf_card.py` la baja o sube por red desde la Pi, como las VMU de
+    [dc2naomi](https://github.com/0skarzer0/dc2naomi). Las partidas con todo desbloqueado salen de
+    [gc-saves.com](https://gc-saves.com/) (de la misma región que el juego) y entran con `mkcard.py`.
+  - **Sin música por streaming** (DTK): la media board no la tiene. Los ficheros de streaming, alineados a 32 KB
+    (`--align` del constructor de imágenes de fzerogx-triforce) para que el SDK no se queje.
+  - **Pruebas en Dolphin**: borrar `Triforce/tridimm_<ID>.bin` de la carpeta de usuario para empezar con la tarjeta
+    de la imagen; usar un Dolphin con su propia carpeta (`-u`) y cerrar solo ese proceso; un modo de prueba que pulse
+    START pausa la carrera.
 
 ## Fuentes
 - [Dolphin: Rise of the Triforce](https://dolphin-emu.org/blog/2026/02/16/rise-of-the-triforce/) y su código
